@@ -1,52 +1,170 @@
 # CS 594: Vector Databases — Programming Project
 
-**University of Illinois Chicago | Fall 2026**
+**University of Illinois Chicago | Fall 2026 | Instructor:** A. Asudeh | [Course website](https://asudeh.github.io/teaching/archive/cs594fall26)
 
-**Instructor:** A. Asudeh
+## 1. Abstract
+Pathology images contain substantial visual information, but their associated descriptive metadata can be limited. This project investigates the use of vector representations, similarity-based retrieval, and retrieval-augmented generation to provide educational descriptive context for pathology images.
 
-**Course website:** https://asudeh.github.io/teaching/archive/cs594fall26
+The project explores the PathVQA dataset and pathology-specific pretrained vision-language models. The effectiveness of the implemented system will be assessed through quantitative experiments and qualitative analysis.
 
-## Project: VectorDB + RAG for Pathology
+## 2. Team 
+| Team member | UIC NetID | Responsibilities |
+|---|---|---|
+| Anushka Gupta | 650340008 | Project carried out individually |
 
-Pathology images contain rich visual information but often have limited descriptive metadata.
+### 3. Problem Statement
 
-The goal of this programming project is to investigate whether existing image descriptions, combined with vector similarity search and retrieval-augmented generation (RAG), can provide useful descriptive information about pathology images.
+Describe the limitations of existing pathology image metadata and explain why traditional keyword-based search may be insufficient for image retrieval.
 
-Students will develop a system that integrates vector embeddings, vector database retrieval, and RAG to explore this question.
+### 4. Research Objectives
 
-## Suggested Resources
+- Investigate pathology-specific vector embeddings.
+- Explore vector similarity search for pathology images.
+- Investigate the usefulness of retrieved textual annotations.
+- Evaluate retrieval-augmented descriptive information.
+- Identify limitations and potential sources of error.
 
-**Dataset: PathVQA**
+### 5. Dataset
 
-- 4,998 pathology images
-- 32,799 question-answer pairs
-- Derived from pathology textbooks and the Pathology Education Informational Resource (PEIR)
+**Dataset:** PathVQA
 
-Dataset: https://huggingface.co/datasets/flaviagiammarino/path-vqa
+**Source:** https://huggingface.co/datasets/flaviagiammarino/path-vqa
 
-**Embedding model: PLIP**
+Document the dataset revision, actual number of images and QA records, available splits, preprocessing operations, duplicate handling and licensing considerations.
 
-Pathology Language-Image Pretraining (PLIP) is a candidate model for generating pathology image embeddings.
+Explain the distinction between question-answer annotations and verified image captions.
 
-Repository: https://github.com/pathologyfoundation/plip
+### 6. System Architecture
 
-These resources are recommended starting points. The implementation design and evaluation methodology should be documented by each team.
+[Insert the original architecture diagram.]
 
-## Project Documentation
+Explain each component of the implemented system and how information flows between components.
 
-Each team should update this README with:
+### 7. Implementation Choices
 
-- Team members and responsibilities
-- System architecture and implementation choices
-- Installation instructions and dependencies
-- Instructions for running the system
-- Evaluation methodology and experimental results
-- Known limitations
+Document and justify:
 
-## Academic Integrity and LLM Usage
+- Embedding model and model revision
+- Image preprocessing
+- Vector dimensions and normalization
+- Vector index or database selection
+- Similarity metric
+- Retrieval method
+- Context construction
+- Language model and generation settings
+- Evidence attribution
 
-All submitted work must be original.
+Discuss alternatives considered and why the team selected its final implementation.
 
-Students must explicitly document how they used LLMs. LLMs may be used to understand concepts, locate and understand papers, and assist with syntax-level issues. LLM-generated algorithm designs and vibe coding are not permitted.
+### 8. Repository Structure
 
-Refer to the course syllabus and slides for the complete academic integrity and late-submission policies.
+[Insert the actual repository directory tree.]
+
+### 9. Installation and Dependencies
+
+**Python version:** [Version]
+
+**Operating system:** [OS]
+
+**Hardware:** [CPU, GPU, RAM]
+
+Create a virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+Activate the environment on Linux/macOS:
+
+```bash
+source .venv/bin/activate
+```
+
+On Windows PowerShell:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+### 10. Running the System
+
+[Insert the actual commands for dataset preparation, embedding generation, index creation, retrieval, generation and evaluation.]
+
+For notebook execution:
+
+```bash
+jupyter notebook
+```
+
+Open the project notebook and execute its cells in order.
+
+Document configuration parameters, required environment variables, model downloads and expected output files.
+
+### 11. Evaluation Methodology
+
+Describe the research hypotheses, data split strategy, baseline systems, evaluation metrics, experimental settings and qualitative review protocol.
+
+Explain how data leakage is prevented and why the selected metrics are appropriate.
+
+### 12. Experimental Results
+
+| Experiment | Metric | Measured result |
+|---|---|---|
+| [Experiment] | [Metric] | Pending |
+| [Experiment] | [Metric] | Pending |
+| [Experiment] | [Metric] | Pending |
+
+Include actual experimental results, plots, retrieval examples, failure cases and interpretation.
+
+Do not report estimated or fabricated measurements.
+
+### 13. Discussion
+
+Explain whether the results support the research hypothesis.
+
+Discuss cases where retrieval was useful and cases where retrieved annotations were irrelevant or misleading.
+
+### 14. Known Limitations
+
+- PathVQA annotations may not constitute complete image descriptions.
+- Similarity scores are not diagnostic confidence estimates.
+- Dataset coverage may not represent real-world clinical populations.
+- Image quality, staining and magnification may affect retrieval.
+- Language models may generate unsupported claims.
+- Automated evaluation may not capture clinical correctness.
+- Computational resources may limit experiment scale.
+
+This project is an educational research prototype and is not intended for clinical diagnosis.
+
+### 15. Future Work
+
+[Describe improvements supported by the team's experimental observations.]
+
+### 16. Demonstration
+
+- Project demonstration video: [Link]
+- Example retrieval outputs: [Link]
+- Evaluation results: [Link]
+
+### 17. Academic Integrity and LLM Usage
+
+Document all actual LLM usage, including concept explanations, research assistance and syntax-level support.
+
+Record the team's independently developed algorithmic decisions and implementation contributions.
+
+Disclose any additional LLM assistance and consult the instructor where its permissibility is uncertain.
+
+### 18. References
+
+- PathVQA: https://arxiv.org/abs/2003.10286
+- PathVQA dataset: https://huggingface.co/datasets/flaviagiammarino/path-vqa
+- PLIP: https://github.com/pathologyfoundation/plip
+- PLIP model: https://huggingface.co/vinid/plip
+- FAISS: https://github.com/facebookresearch/faiss
+- Course project: https://github.com/UIC-CS594-Fall2026/pathology-image-rag
